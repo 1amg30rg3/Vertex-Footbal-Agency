@@ -31,6 +31,7 @@ class TrainerPresenter extends Presenter
         return array_merge($this->card($trainer), [
             'bio' => $this->t($trainer, 'bio'),
             'date_of_birth' => $this->date($trainer->date_of_birth),
+            'website' => $trainer->website ?: null,
             'contact' => array_filter([
                 'email' => $trainer->email,
                 'phone' => $trainer->phone,
@@ -48,6 +49,14 @@ class TrainerPresenter extends Presenter
                 'category' => $this->t($entry, 'title'),
                 'league' => null,
                 'notes' => $this->t($entry, 'notes'),
+            ])->values()->all(),
+
+            'achievements' => $trainer->achievements->map(fn ($achievement) => [
+                'id' => $achievement->id,
+                'title' => $this->t($achievement, 'title'),
+                'year' => $achievement->year,
+                'club' => $achievement->club,
+                'club_logo' => $achievement::mediaUrl($achievement->logo_path),
             ])->values()->all(),
 
             'seo' => [

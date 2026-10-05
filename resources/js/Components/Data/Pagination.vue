@@ -11,6 +11,11 @@ const props = defineProps({
 
 const { t } = useI18n();
 
+// Keep the page mounted (no flash/reload), then glide back to the top.
+function scrollToTop() {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
 const numbered = computed(() => (props.meta.links ?? []).slice(1, -1));
 
 const summary = computed(() =>
@@ -31,6 +36,8 @@ const summary = computed(() =>
                 :is="meta.prev_url ? Link : 'span'"
                 :href="meta.prev_url || undefined"
                 preserve-scroll
+                preserve-state
+                @success="scrollToTop"
                 :class="[
                     'inline-flex h-9 w-9 items-center justify-center rounded-lg border border-border transition-colors',
                     meta.prev_url ? 'text-fg-muted hover:border-accent hover:text-accent' : 'pointer-events-none opacity-40',
@@ -46,6 +53,8 @@ const summary = computed(() =>
                 :key="index"
                 :href="link.url || undefined"
                 preserve-scroll
+                preserve-state
+                @success="scrollToTop"
                 :class="[
                     'inline-flex h-9 min-w-9 items-center justify-center rounded-lg border px-2 text-sm tabular-nums transition-colors',
                     link.active
@@ -61,6 +70,8 @@ const summary = computed(() =>
                 :is="meta.next_url ? Link : 'span'"
                 :href="meta.next_url || undefined"
                 preserve-scroll
+                preserve-state
+                @success="scrollToTop"
                 :class="[
                     'inline-flex h-9 w-9 items-center justify-center rounded-lg border border-border transition-colors',
                     meta.next_url ? 'text-fg-muted hover:border-accent hover:text-accent' : 'pointer-events-none opacity-40',

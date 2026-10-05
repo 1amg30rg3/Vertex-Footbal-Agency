@@ -123,6 +123,11 @@ return [
         'filters' => [
             'position' => 'All positions',
             'search' => 'Search players',
+            'category' => 'All categories',
+            'categories' => [
+                'pro' => 'Pro',
+                'youth' => 'Youth',
+            ],
         ],
     ],
 
@@ -132,6 +137,7 @@ return [
         'empty' => 'No trainers have been published yet.',
         'about' => 'About',
         'work_history' => 'Work history',
+        'achievements' => 'Achievements',
         'role' => 'Role',
     ],
 

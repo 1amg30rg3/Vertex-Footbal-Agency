@@ -17,6 +17,7 @@ const props = defineProps({
     filters: { type: Object, default: () => ({}) },
     positions: { type: Array, default: () => [] },
     statuses: { type: Array, default: () => [] },
+    categories: { type: Array, default: () => [] },
 });
 
 const route = useRoute();
@@ -24,6 +25,7 @@ const route = useRoute();
 const search = ref(props.filters.search ?? '');
 const status = ref(props.filters.status ?? null);
 const position = ref(props.filters.position ?? null);
+const category = ref(props.filters.category ?? null);
 const deleting = ref(null);
 
 const columns = [
@@ -43,6 +45,7 @@ function reload(extra = {}) {
             search: search.value || undefined,
             status: status.value || undefined,
             position: position.value || undefined,
+            category: category.value || undefined,
             ...props.filters,
             ...extra,
         },
@@ -50,7 +53,7 @@ function reload(extra = {}) {
     );
 }
 
-watch([search, status, position], () => reload({ sort: undefined, direction: undefined }));
+watch([search, status, position, category], () => reload({ sort: undefined, direction: undefined }));
 
 function onSort({ sort, direction }) {
     reload({ sort, direction });
@@ -82,6 +85,13 @@ function confirmDelete() {
                 </div>
                 <div class="w-40">
                     <SelectInput v-model="status" :options="statuses" placeholder="All statuses" />
+                </div>
+                <div class="w-40">
+                    <SelectInput
+                        v-model="category"
+                        :options="categories.map((value) => ({ value, label: value === 'youth' ? 'Youth' : 'Pro' }))"
+                        placeholder="All categories"
+                    />
                 </div>
                 <div class="w-44">
                     <SelectInput

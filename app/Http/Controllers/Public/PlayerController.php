@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Player;
 use App\Support\Presenters\PlayerPresenter;
 use Illuminate\Http\Request;
+use Illuminate\Support\Arr;
 use Inertia\Inertia;
 use Inertia\Response;
 
@@ -18,12 +19,20 @@ class PlayerController extends Controller
             'position' => $request->string('position')->toString() ?: null,
         ];
 
+        // Both categories are selected by default; an empty or full selection means "no filter".
+        $categories = array_values(array_intersect(Player::CATEGORIES, Arr::wrap($request->input('category'))));
+        $filters['category'] = $categories ?: Player::CATEGORIES;
+
         $players = Player::query()
             ->published()
             ->search($filters['search'])
             ->when(
                 in_array($filters['position'], Player::POSITIONS, true),
                 fn ($query) => $query->where('position', $filters['position'])
+            )
+            ->when(
+                count($filters['category']) < count(Player::CATEGORIES),
+                fn ($query) => $query->whereIn('category', $filters['category'])
             )
             ->ordered()
             ->paginate(12)
@@ -38,6 +47,7 @@ class PlayerController extends Controller
             ],
             'filters' => $filters,
             'positions' => Player::POSITIONS,
+            'categories' => Player::CATEGORIES,
         ]);
     }
 

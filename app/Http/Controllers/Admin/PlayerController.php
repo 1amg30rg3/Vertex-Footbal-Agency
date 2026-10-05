@@ -29,6 +29,7 @@ class PlayerController extends Controller
             ->search($request->string('search')->toString() ?: null)
             ->when($request->string('status')->toString(), fn ($q, $status) => $q->where('status', $status))
             ->when($request->string('position')->toString(), fn ($q, $position) => $q->where('position', $position))
+            ->when($request->string('category')->toString(), fn ($q, $category) => $q->where('category', $category))
             ->withCount(['seasons', 'photos'])
             ->orderBy($this->sortColumn($request), $request->string('direction')->toString() === 'desc' ? 'desc' : 'asc')
             ->paginate(15)
@@ -44,6 +45,7 @@ class PlayerController extends Controller
                     'position' => $player->position,
                     'current_club' => $player->current_club,
                     'status' => $player->status,
+                    'category' => $player->category,
                     'sort_order' => $player->sort_order,
                     'is_featured' => $player->is_featured,
                     'seasons_count' => $player->seasons_count,
@@ -52,8 +54,9 @@ class PlayerController extends Controller
                 ])->all(),
                 'meta' => $this->paginationMeta($players),
             ],
-            'filters' => $request->only('search', 'status', 'position', 'sort', 'direction'),
+            'filters' => $request->only('search', 'status', 'position', 'category', 'sort', 'direction'),
             'positions' => Player::POSITIONS,
+            'categories' => Player::CATEGORIES,
             'statuses' => Player::STATUSES,
         ]);
     }
@@ -157,6 +160,7 @@ class PlayerController extends Controller
             'goals_long_term' => RichText::cleanMap($data['goals_long_term'] ?? []),
             'quote' => $data['quote'] ?? Locales::blankMap(),
             'status' => $data['status'],
+            'category' => $data['category'] ?? Player::DEFAULT_CATEGORY,
             'sort_order' => $data['sort_order'] ?? 0,
             'is_featured' => $data['is_featured'] ?? false,
             'seo_title' => $data['seo_title'] ?? Locales::blankMap(),
@@ -307,6 +311,7 @@ class PlayerController extends Controller
             'goals_long_term' => $this->map($player, 'goals_long_term'),
             'quote' => $this->map($player, 'quote'),
             'status' => $player->status,
+            'category' => $player->category,
             'sort_order' => $player->sort_order,
             'is_featured' => $player->is_featured,
             'seo_title' => $this->map($player, 'seo_title'),
@@ -401,6 +406,7 @@ class PlayerController extends Controller
             'goals_long_term' => Locales::blankMap(''),
             'quote' => Locales::blankMap(''),
             'status' => 'draft',
+            'category' => Player::DEFAULT_CATEGORY,
             'sort_order' => 0,
             'is_featured' => false,
             'seo_title' => Locales::blankMap(''),
@@ -418,6 +424,7 @@ class PlayerController extends Controller
     {
         return [
             'positions' => Player::POSITIONS,
+            'categories' => Player::CATEGORIES,
             'feet' => Player::FEET,
             'statuses' => Player::STATUSES,
             'suggestedSkills' => [

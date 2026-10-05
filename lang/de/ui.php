@@ -123,6 +123,11 @@ return [
         'filters' => [
             'position' => 'Alle Positionen',
             'search' => 'Spieler suchen',
+            'category' => 'Alle Kategorien',
+            'categories' => [
+                'pro' => 'Profis',
+                'youth' => 'Akademie',
+            ],
         ],
     ],
 
@@ -132,6 +137,7 @@ return [
         'empty' => 'Es wurden noch keine Trainer veröffentlicht.',
         'about' => 'Über',
         'work_history' => 'Beruflicher Werdegang',
+        'achievements' => 'Erfolge',
         'role' => 'Funktion',
     ],
 

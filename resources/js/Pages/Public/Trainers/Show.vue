@@ -36,6 +36,10 @@ const contactLinks = computed(() => {
         contact.linkedin && { icon: 'linkedin', label: 'LinkedIn', href: contact.linkedin },
     ].filter(Boolean);
 });
+
+const websiteLabel = computed(() =>
+    (props.trainer.website ?? '').replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, ''),
+);
 </script>
 
 <template>
@@ -73,6 +77,16 @@ const contactLinks = computed(() => {
                             <Icon name="globe" :size="14" />
                             {{ trainer.nationality }}
                         </p>
+                        <a
+                            v-if="trainer.website"
+                            :href="trainer.website"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="mt-5 inline-flex h-9 items-center gap-1.5 rounded-lg border border-border-strong px-3 text-sm font-medium text-fg transition-colors hover:border-accent hover:bg-surface-2"
+                        >
+                            <Icon name="link" :size="16" />
+                            {{ websiteLabel }}
+                        </a>
                     </div>
                 </div>
             </div>
@@ -93,8 +107,53 @@ const contactLinks = computed(() => {
                 </div>
             </section>
 
+            <section v-if="trainer.achievements?.length">
+                <SectionHeading v-reveal number="03" :title="t('trainers.achievements')" size="lg" />
+                <ul class="mt-8 grid max-w-4xl gap-3 sm:grid-cols-2 lg:grid-cols-3">
+                    <li
+                        v-for="(item, i) in trainer.achievements"
+                        :key="item.id"
+                        v-reveal="(i % 3) * 70"
+                        class="group relative flex min-h-32 flex-col overflow-hidden rounded-2xl border border-border bg-surface transition-[border-color,translate] duration-300 hover:-translate-y-0.5 hover:border-accent/60"
+                    >
+                        <span
+                            v-if="item.year"
+                            aria-hidden="true"
+                            class="pointer-events-none absolute -right-1.5 -top-2 select-none text-5xl font-semibold leading-none tracking-tighter tabular-nums text-fg/[0.06] transition-colors group-hover:text-accent/15"
+                        >
+                            {{ item.year }}
+                        </span>
+
+                        <div class="relative flex flex-1 flex-col gap-3 p-3.5">
+                            <span class="flex h-8 w-8 items-center justify-center rounded-full bg-accent-soft text-accent ring-1 ring-accent/25">
+                                <Icon name="trophy" :size="14" />
+                            </span>
+
+                            <div>
+                                <p v-if="item.year" class="text-[10px] font-semibold uppercase tracking-[0.2em] text-accent">
+                                    {{ item.year }}
+                                </p>
+                                <h3 class="mt-0.5 text-sm font-semibold leading-snug tracking-tight text-fg">{{ item.title }}</h3>
+                            </div>
+                        </div>
+
+                        <div v-if="item.club" class="relative flex items-center gap-2 border-t border-border bg-surface-2/60 px-3.5 py-2">
+                            <img
+                                v-if="item.club_logo"
+                                :src="item.club_logo"
+                                :alt="item.club"
+                                class="h-[18px] w-[18px] shrink-0 rounded bg-surface object-contain"
+                                loading="lazy"
+                            >
+                            <Icon v-else name="flag" :size="13" class="shrink-0 text-fg-subtle" />
+                            <span class="truncate text-xs text-fg-muted">{{ item.club }}</span>
+                        </div>
+                    </li>
+                </ul>
+            </section>
+
             <section v-if="contactLinks.length">
-                <SectionHeading v-reveal number="03" :title="t('players.contact')" size="lg" />
+                <SectionHeading v-reveal number="04" :title="t('players.contact')" size="lg" />
                 <ul v-reveal="80" class="mt-8 flex flex-wrap gap-3">
                     <li v-for="link in contactLinks" :key="link.href">
                         <a

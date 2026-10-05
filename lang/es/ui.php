@@ -123,6 +123,11 @@ return [
         'filters' => [
             'position' => 'Todas las posiciones',
             'search' => 'Buscar jugadores',
+            'category' => 'Todas las categorías',
+            'categories' => [
+                'pro' => 'Profesionales',
+                'youth' => 'Academia',
+            ],
         ],
     ],
 
@@ -132,6 +137,7 @@ return [
         'empty' => 'Aún no se ha publicado ningún entrenador.',
         'about' => 'Acerca de',
         'work_history' => 'Trayectoria profesional',
+        'achievements' => 'Logros',
         'role' => 'Cargo',
     ],
 

@@ -25,6 +25,10 @@ class Player extends Model
 
     public const FEET = ['left', 'right', 'both'];
 
+    public const CATEGORIES = ['pro', 'youth'];
+
+    public const DEFAULT_CATEGORY = 'youth';
+
     public const STATUSES = ['draft', 'published'];
 
     protected $guarded = ['id'];

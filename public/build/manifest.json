@@ -186,8 +186,8 @@
       "_TextInput-C963U1py.js"
     ]
   },
-  "_SearchInput-CrBtc2ST.js": {
-    "file": "assets/SearchInput-CrBtc2ST.js",
+  "_SearchInput-B4uaJmui.js": {
+    "file": "assets/SearchInput-B4uaJmui.js",
     "name": "SearchInput",
     "imports": [
       "_ziggy-Bx6iep_z.js",
@@ -372,7 +372,7 @@
     "name": "ziggy"
   },
   "resources/css/app.css": {
-    "file": "assets/app-BDLHdusv.css",
+    "file": "assets/app-Bx0VF9j6.css",
     "name": "app",
     "names": [
       "app.css"
@@ -396,7 +396,7 @@
     ]
   },
   "resources/js/Pages/Admin/Messages/Index.vue": {
-    "file": "assets/Index-Xtp_w_Gt.js",
+    "file": "assets/Index-HV90an1q.js",
     "name": "Index",
     "src": "resources/js/Pages/Admin/Messages/Index.vue",
     "isDynamicEntry": true,
@@ -407,7 +407,7 @@
       "_AdminLayout-gjYmluOL.js",
       "_Badge-BIH4_0GY.js",
       "_DataTable-Cm8QwScA.js",
-      "_SearchInput-CrBtc2ST.js",
+      "_SearchInput-B4uaJmui.js",
       "_SelectInput-CguguHz3.js",
       "_ConfirmDialog--npqgsSR.js"
     ]
@@ -449,7 +449,7 @@
     ]
   },
   "resources/js/Pages/Admin/News/Index.vue": {
-    "file": "assets/Index-B3cVDIyq.js",
+    "file": "assets/Index-DwPG_kLK.js",
     "name": "Index",
     "src": "resources/js/Pages/Admin/News/Index.vue",
     "isDynamicEntry": true,
@@ -460,14 +460,14 @@
       "_AdminLayout-gjYmluOL.js",
       "_Badge-BIH4_0GY.js",
       "_DataTable-Cm8QwScA.js",
-      "_SearchInput-CrBtc2ST.js",
+      "_SearchInput-B4uaJmui.js",
       "_SelectInput-CguguHz3.js",
       "_ConfirmDialog--npqgsSR.js",
       "_CheckboxInput-mLad69b1.js"
     ]
   },
   "resources/js/Pages/Admin/Players/Form.vue": {
-    "file": "assets/Form-BCU1iz1l.js",
+    "file": "assets/Form-C-ViaSrF.js",
     "name": "Form",
     "src": "resources/js/Pages/Admin/Players/Form.vue",
     "isDynamicEntry": true,
@@ -492,7 +492,7 @@
     ]
   },
   "resources/js/Pages/Admin/Players/Index.vue": {
-    "file": "assets/Index-anJzJMb2.js",
+    "file": "assets/Index-DgYrteBa.js",
     "name": "Index",
     "src": "resources/js/Pages/Admin/Players/Index.vue",
     "isDynamicEntry": true,
@@ -503,7 +503,7 @@
       "_AdminLayout-gjYmluOL.js",
       "_Badge-BIH4_0GY.js",
       "_DataTable-Cm8QwScA.js",
-      "_SearchInput-CrBtc2ST.js",
+      "_SearchInput-B4uaJmui.js",
       "_SelectInput-CguguHz3.js",
       "_ConfirmDialog--npqgsSR.js"
     ]
@@ -550,7 +550,7 @@
     ]
   },
   "resources/js/Pages/Admin/Team/Index.vue": {
-    "file": "assets/Index-BEsvtZUo.js",
+    "file": "assets/Index-BB4uekqP.js",
     "name": "Index",
     "src": "resources/js/Pages/Admin/Team/Index.vue",
     "isDynamicEntry": true,
@@ -561,13 +561,13 @@
       "_AdminLayout-gjYmluOL.js",
       "_Badge-BIH4_0GY.js",
       "_DataTable-Cm8QwScA.js",
-      "_SearchInput-CrBtc2ST.js",
+      "_SearchInput-B4uaJmui.js",
       "_SelectInput-CguguHz3.js",
       "_ConfirmDialog--npqgsSR.js"
     ]
   },
   "resources/js/Pages/Admin/Trainers/Form.vue": {
-    "file": "assets/Form-C849Q4Bt.js",
+    "file": "assets/Form-fncnji1M.js",
     "name": "Form",
     "src": "resources/js/Pages/Admin/Trainers/Form.vue",
     "isDynamicEntry": true,
@@ -587,7 +587,7 @@
     ]
   },
   "resources/js/Pages/Admin/Trainers/Index.vue": {
-    "file": "assets/Index-BRHP0eGo.js",
+    "file": "assets/Index-CUS8iWmq.js",
     "name": "Index",
     "src": "resources/js/Pages/Admin/Trainers/Index.vue",
     "isDynamicEntry": true,
@@ -598,7 +598,7 @@
       "_AdminLayout-gjYmluOL.js",
       "_Badge-BIH4_0GY.js",
       "_DataTable-Cm8QwScA.js",
-      "_SearchInput-CrBtc2ST.js",
+      "_SearchInput-B4uaJmui.js",
       "_SelectInput-CguguHz3.js",
       "_ConfirmDialog--npqgsSR.js"
     ]
@@ -691,7 +691,7 @@
     ]
   },
   "resources/js/Pages/Public/News/Index.vue": {
-    "file": "assets/Index-Dmh7NlR2.js",
+    "file": "assets/Index-DuPdc5y7.js",
     "name": "Index",
     "src": "resources/js/Pages/Public/News/Index.vue",
     "isDynamicEntry": true,
@@ -699,7 +699,7 @@
       "_ziggy-Bx6iep_z.js",
       "_useI18n-DNkJBiZs.js",
       "_EmptyState-CbpkWpJN.js",
-      "_SearchInput-CrBtc2ST.js",
+      "_SearchInput-B4uaJmui.js",
       "_SectionHeading-BlDwiGYw.js",
       "_PageHero-C5wO8Uez.js",
       "_NewsCard-CNRpZ5Wj.js"
@@ -722,7 +722,7 @@
     ]
   },
   "resources/js/Pages/Public/Players/Index.vue": {
-    "file": "assets/Index-BATqmxg5.js",
+    "file": "assets/Index-BfBfq6yR.js",
     "name": "Index",
     "src": "resources/js/Pages/Public/Players/Index.vue",
     "isDynamicEntry": true,
@@ -730,8 +730,9 @@
       "_ziggy-Bx6iep_z.js",
       "_useI18n-DNkJBiZs.js",
       "_EmptyState-CbpkWpJN.js",
-      "_SearchInput-CrBtc2ST.js",
+      "_SearchInput-B4uaJmui.js",
       "_SelectInput-CguguHz3.js",
+      "_CheckboxInput-mLad69b1.js",
       "_SectionHeading-BlDwiGYw.js",
       "_PageHero-C5wO8Uez.js",
       "_PlayerCard-Bc2h7kwI.js"
@@ -773,7 +774,7 @@
     ]
   },
   "resources/js/Pages/Public/Trainers/Index.vue": {
-    "file": "assets/Index-CB3x2PJO.js",
+    "file": "assets/Index-tfILj1YO.js",
     "name": "Index",
     "src": "resources/js/Pages/Public/Trainers/Index.vue",
     "isDynamicEntry": true,
@@ -781,14 +782,14 @@
       "_ziggy-Bx6iep_z.js",
       "_useI18n-DNkJBiZs.js",
       "_EmptyState-CbpkWpJN.js",
-      "_SearchInput-CrBtc2ST.js",
+      "_SearchInput-B4uaJmui.js",
       "_SectionHeading-BlDwiGYw.js",
       "_PageHero-C5wO8Uez.js",
       "_TrainerCard-CQMOtlUP.js"
     ]
   },
   "resources/js/Pages/Public/Trainers/Show.vue": {
-    "file": "assets/Show-CbF8itu3.js",
+    "file": "assets/Show-CpppVVUF.js",
     "name": "Show",
     "src": "resources/js/Pages/Public/Trainers/Show.vue",
     "isDynamicEntry": true,
@@ -805,7 +806,7 @@
     ]
   },
   "resources/js/app.js": {
-    "file": "assets/app-COmC6Jn-.js",
+    "file": "assets/app-QdbhXv9O.js",
     "name": "app",
     "src": "resources/js/app.js",
     "isEntry": true,
@@ -841,7 +842,7 @@
       "resources/js/Pages/Public/Trainers/Show.vue"
     ],
     "css": [
-      "assets/app-BDLHdusv.css"
+      "assets/app-Bx0VF9j6.css"
     ]
   }
 }

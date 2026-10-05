@@ -36,7 +36,8 @@ const form = useForm(cloneForForm(props.trainer));
 const sections = [
     { id: 'profile', number: '01', label: 'Profile' },
     { id: 'history', number: '02', label: 'Work history' },
-    { id: 'meta', number: '03', label: 'Publishing & SEO' },
+    { id: 'achievements', number: '03', label: 'Achievements' },
+    { id: 'meta', number: '04', label: 'Publishing & SEO' },
 ];
 
 const blankMap = () => Object.fromEntries(locales.value.map((item) => [item.code, '']));
@@ -54,10 +55,21 @@ const newWork = () => ({
     notes: blankMap(),
 });
 
+const newAchievement = () => ({
+    _key: key(),
+    id: null,
+    title: blankMap(),
+    year: null,
+    club: '',
+    logo_path: null,
+    logo_url: null,
+});
+
 function submit() {
     form.transform((data) => ({
         ...data,
         work: (data.work ?? []).map(({ _key, ...rest }) => rest),
+        achievements: (data.achievements ?? []).map(({ _key, ...rest }) => rest),
     }));
 
     isEdit.value
@@ -169,6 +181,10 @@ function destroy() {
                             <TextInput :id="id" v-model="form.linkedin" icon="linkedin" :invalid="invalid" />
                         </FormField>
                     </div>
+
+                    <FormField label="Website / link" :error="form.errors.website" v-slot="{ id, invalid }">
+                        <TextInput :id="id" v-model="form.website" type="url" icon="link" placeholder="https://" :invalid="invalid" />
+                    </FormField>
                 </FormSection>
 
                 <FormSection
@@ -250,7 +266,63 @@ function destroy() {
                     </Repeater>
                 </FormSection>
 
-                <FormSection id="meta" number="03" title="Publishing &amp; SEO">
+                <FormSection
+                    id="achievements"
+                    number="03"
+                    title="Achievements"
+                    description="Titles and honours, shown on the public profile."
+                >
+                    <Repeater
+                        v-model="form.achievements"
+                        add-label="Add achievement"
+                        empty-label="No achievements yet."
+                        :new-row="newAchievement"
+                        collapsible
+                        :max="60"
+                    >
+                        <template #summary="{ row }">
+                            <span class="truncate text-sm text-fg-muted">
+                                {{ [row.year, row.title?.[defaultLocale]].filter(Boolean).join(' · ') || 'New achievement' }}
+                            </span>
+                        </template>
+
+                        <template #default="{ row, index }">
+                            <div class="space-y-4">
+                                <LanguageTabs
+                                    v-model="row.title"
+                                    label="Achievement"
+                                    :name="`achievements.${index}.title`"
+                                    :errors="form.errors"
+                                    :copyable="false"
+                                    required
+                                    v-slot="{ locale }"
+                                >
+                                    <TextInput v-model="row.title[locale]" size="sm" placeholder="League champions" />
+                                </LanguageTabs>
+
+                                <div class="grid gap-4 sm:grid-cols-[7rem_8rem_1fr]">
+                                    <ImageUploader
+                                        v-model="row.logo_path"
+                                        :preview-url="row.logo_url"
+                                        label="Club logo"
+                                        height="h-20"
+                                        :croppable="false"
+                                    />
+
+                                    <FormField label="Year" :error="form.errors[`achievements.${index}.year`]" v-slot="{ id, invalid }">
+                                        <TextInput :id="id" v-model="row.year" type="number" size="sm" min="1900" max="2100" placeholder="2024" :invalid="invalid" />
+                                    </FormField>
+
+                                    <FormField label="Club" :error="form.errors[`achievements.${index}.club`]" v-slot="{ id, invalid }">
+                                        <TextInput :id="id" v-model="row.club" size="sm" :invalid="invalid" />
+                                    </FormField>
+                                </div>
+                            </div>
+                        </template>
+                    </Repeater>
+                </FormSection>
+
+                <FormSection id="meta" number="04" title="Publishing &amp; SEO">
                     <div class="grid gap-4 sm:grid-cols-3">
                         <FormField label="Status" :error="form.errors.status" v-slot="{ id }">
                             <SelectInput
@@ -294,7 +366,7 @@ function destroy() {
         <ConfirmDialog
             :open="deleting"
             title="Delete trainer?"
-            message="This removes the trainer and their work history from the public site."
+            message="This removes the trainer, their work history and achievements from the public site."
             @cancel="deleting = false"
             @confirm="destroy"
         />

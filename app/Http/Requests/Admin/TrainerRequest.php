@@ -40,6 +40,7 @@ class TrainerRequest extends AdminFormRequest
                 'phone' => ['nullable', 'string', 'max:50'],
                 'instagram' => ['nullable', 'string', 'max:190'],
                 'linkedin' => ['nullable', 'string', 'max:190'],
+                'website' => ['nullable', 'url:http,https', 'max:2048'],
                 'status' => ['required', Rule::in(Trainer::STATUSES)],
                 'sort_order' => ['nullable', 'integer', 'min:0'],
 
@@ -52,6 +53,15 @@ class TrainerRequest extends AdminFormRequest
             ],
             $this->nested('work.*.title'),
             $this->nested('work.*.notes'),
+            [
+                'achievements' => ['array', 'max:60'],
+                'achievements.*.id' => ['nullable', 'integer'],
+                'achievements.*.year' => ['nullable', 'integer', 'min:1900', 'max:2100'],
+                'achievements.*.club' => ['nullable', 'string', 'max:150'],
+                'achievements.*.logo_path' => ['nullable'],
+            ],
+            $this->nested('achievements.*.title'),
+            ['achievements.*.title.'.Locales::default() => ['required', 'string', 'max:2000']],
         );
     }
 

@@ -37,7 +37,7 @@ class TrainerController extends Controller
     {
         abort_unless($trainer->status === 'published', 404);
 
-        $trainer->load('workEntries');
+        $trainer->load(['workEntries', 'achievements']);
 
         $presenter = TrainerPresenter::make();
         $detail = $presenter->detail($trainer);

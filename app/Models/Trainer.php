@@ -49,6 +49,11 @@ class Trainer extends Model
         return $this->hasMany(TrainerWorkEntry::class)->orderBy('sort_order');
     }
 
+    public function achievements(): HasMany
+    {
+        return $this->hasMany(TrainerAchievement::class)->orderBy('sort_order');
+    }
+
     public function scopePublished(Builder $query): Builder
     {
         return $query->where('status', 'published');

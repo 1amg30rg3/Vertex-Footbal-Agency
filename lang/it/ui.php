@@ -123,6 +123,11 @@ return [
         'filters' => [
             'position' => 'Tutti i ruoli',
             'search' => 'Cerca giocatori',
+            'category' => 'Tutte le categorie',
+            'categories' => [
+                'pro' => 'Professionisti',
+                'youth' => 'Accademia',
+            ],
         ],
     ],
 
@@ -132,6 +137,7 @@ return [
         'empty' => 'Nessun allenatore è stato ancora pubblicato.',
         'about' => 'Informazioni',
         'work_history' => 'Esperienze professionali',
+        'achievements' => 'Traguardi',
         'role' => 'Ruolo',
     ],
 

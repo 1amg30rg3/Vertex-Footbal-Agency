@@ -70,7 +70,7 @@ class TrainerController extends Controller
 
     public function edit(Trainer $trainer): Response
     {
-        $trainer->load('workEntries');
+        $trainer->load(['workEntries', 'achievements']);
 
         return Inertia::render('Admin/Trainers/Form', [
             'trainer' => $this->payload($trainer),
@@ -129,6 +129,7 @@ class TrainerController extends Controller
             'phone' => $data['phone'] ?? null,
             'instagram' => $data['instagram'] ?? null,
             'linkedin' => $data['linkedin'] ?? null,
+            'website' => trim((string) ($data['website'] ?? '')) ?: null,
             'status' => $data['status'],
             'sort_order' => $data['sort_order'] ?? 0,
             'seo_title' => $data['seo_title'] ?? Locales::blankMap(),
@@ -149,6 +150,18 @@ class TrainerController extends Controller
                 'sort_order' => $index,
             ],
             mediaFields: ['logo_path' => 'trainers/logos'],
+        );
+
+        RepeaterSync::sync(
+            $trainer->achievements(),
+            $data['achievements'] ?? [],
+            fn (array $row, int $index) => [
+                'title' => Locales::normalizeMap($row['title'] ?? []),
+                'year' => $row['year'] ?? null,
+                'club' => ($row['club'] ?? null) ?: null,
+                'sort_order' => $index,
+            ],
+            mediaFields: ['logo_path' => 'trainers/achievements'],
         );
 
         return $trainer;
@@ -173,6 +186,7 @@ class TrainerController extends Controller
             'phone' => $trainer->phone,
             'instagram' => $trainer->instagram,
             'linkedin' => $trainer->linkedin,
+            'website' => $trainer->website,
             'status' => $trainer->status,
             'sort_order' => $trainer->sort_order,
             'seo_title' => $this->map($trainer, 'seo_title'),
@@ -186,6 +200,14 @@ class TrainerController extends Controller
                 'started_on' => $entry->started_on?->format('Y-m-d'),
                 'ended_on' => $entry->ended_on?->format('Y-m-d'),
                 'notes' => $this->map($entry, 'notes'),
+            ])->values()->all(),
+            'achievements' => $trainer->achievements->map(fn ($achievement) => [
+                'id' => $achievement->id,
+                'title' => $this->map($achievement, 'title'),
+                'year' => $achievement->year,
+                'club' => $achievement->club,
+                'logo_path' => $achievement->logo_path,
+                'logo_url' => $achievement::mediaUrl($achievement->logo_path),
             ])->values()->all(),
         ];
     }
@@ -203,12 +225,13 @@ class TrainerController extends Controller
             'cover_path' => null, 'cover_url' => null,
             'nationality' => null,
             'date_of_birth' => null,
-            'email' => null, 'phone' => null, 'instagram' => null, 'linkedin' => null,
+            'email' => null, 'phone' => null, 'instagram' => null, 'linkedin' => null, 'website' => null,
             'status' => 'draft',
             'sort_order' => 0,
             'seo_title' => Locales::blankMap(''),
             'seo_description' => Locales::blankMap(''),
             'work' => [],
+            'achievements' => [],
         ];
     }
 }

@@ -123,6 +123,11 @@ return [
         'filters' => [
             'position' => 'Tous les postes',
             'search' => 'Rechercher un joueur',
+            'category' => 'Toutes les catégories',
+            'categories' => [
+                'pro' => 'Professionnels',
+                'youth' => 'Académie',
+            ],
         ],
     ],
 
@@ -132,6 +137,7 @@ return [
         'empty' => "Aucun entraîneur n'a encore été publié.",
         'about' => 'À propos',
         'work_history' => 'Parcours professionnel',
+        'achievements' => 'Palmarès',
         'role' => 'Fonction',
     ],
 

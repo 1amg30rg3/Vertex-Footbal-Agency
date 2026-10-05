@@ -754,6 +754,13 @@ const monthNames = ['', 'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 
 
                 <FormSection id="meta" number="07" title="Publishing &amp; SEO">
                     <div class="grid gap-4 sm:grid-cols-3">
+                        <FormField label="Category" hint="Youth = academy player." :error="form.errors.category" v-slot="{ id }">
+                            <SelectInput
+                                :id="id"
+                                v-model="form.category"
+                                :options="options.categories.map((value) => ({ value, label: value === 'youth' ? 'Youth' : 'Pro' }))"
+                            />
+                        </FormField>
                         <FormField label="Status" :error="form.errors.status" v-slot="{ id }">
                             <SelectInput
                                 :id="id"

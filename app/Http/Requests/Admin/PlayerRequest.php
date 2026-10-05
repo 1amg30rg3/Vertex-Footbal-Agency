@@ -100,6 +100,7 @@ class PlayerRequest extends AdminFormRequest
                 'links.*.url' => ['required', 'url:http,https', 'max:2048'],
 
                 'status' => ['required', Rule::in(Player::STATUSES)],
+                'category' => ['nullable', Rule::in(Player::CATEGORIES)],
                 'sort_order' => ['nullable', 'integer', 'min:0'],
                 'is_featured' => ['boolean'],
             ],

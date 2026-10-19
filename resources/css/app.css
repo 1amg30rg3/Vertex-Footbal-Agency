@@ -165,6 +165,13 @@
     }
 }
 
+/* Animatable angle for the footer credit's border light. */
+@property --credit-angle {
+    syntax: '<angle>';
+    initial-value: 0deg;
+    inherits: false;
+}
+
 @layer components {
     .scrollbar-thin {
         scrollbar-width: thin;
@@ -377,6 +384,288 @@
             transform: translate3d(560%, 0, 0) skewX(-14deg);
         }
     }
+
+    /*
+     * Footer credit: a slim dark pill with a gold hairline. Calm at rest; a light
+     * orbits the border once when it comes into view, and hover wakes the ring,
+     * the brand shimmer and the arrow. The link itself never moves, so its hover
+     * area stays put; only .credit-frame lifts.
+     */
+    .credit {
+        --credit-gold: var(--accent);
+        --credit-gold-hi: color-mix(in oklab, var(--accent) 45%, white);
+        --credit-ink: var(--accent-fg);
+
+        display: inline-flex;
+        max-width: 100%;
+        border-radius: 999px;
+    }
+
+    .credit:focus-visible {
+        outline-color: var(--accent-hover);
+        outline-offset: 3px;
+    }
+
+    .credit-frame {
+        position: relative;
+        isolation: isolate;
+        display: flex;
+        min-width: 0;
+        padding: 1px;
+        border-radius: inherit;
+        background: color-mix(in oklab, var(--accent) 34%, transparent);
+        box-shadow: 0 10px 24px -14px rgb(31 22 8 / 0.55);
+        transition:
+            transform 400ms cubic-bezier(0.22, 1, 0.36, 1),
+            box-shadow 400ms ease;
+    }
+
+    .credit:hover .credit-frame {
+        transform: translate3d(0, -1px, 0);
+        box-shadow: 0 16px 30px -14px rgb(31 22 8 / 0.6);
+    }
+
+    .credit:active .credit-frame {
+        transform: scale(0.985);
+        transition-duration: 120ms;
+    }
+
+    .credit-orbit,
+    .credit-ring {
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        border-radius: inherit;
+        background: conic-gradient(
+            from var(--credit-angle),
+            transparent 0deg,
+            var(--credit-gold-hi) 50deg,
+            transparent 110deg,
+            transparent 180deg,
+            var(--credit-gold) 235deg,
+            transparent 290deg
+        );
+        opacity: 0;
+        pointer-events: none;
+    }
+
+    .credit[data-lit] .credit-orbit {
+        animation: vx-credit-orbit 2400ms cubic-bezier(0.45, 0, 0.25, 1) 500ms both;
+    }
+
+    .credit-ring {
+        animation: vx-credit-spin 3600ms linear infinite paused;
+        transition: opacity 400ms ease;
+    }
+
+    .credit:hover .credit-ring,
+    .credit:focus-visible .credit-ring {
+        opacity: 1;
+        animation-play-state: running;
+    }
+
+    .credit-pill {
+        position: relative;
+        isolation: isolate;
+        display: flex;
+        align-items: center;
+        gap: 0.625rem;
+        min-width: 0;
+        padding: 4px;
+        border-radius: inherit;
+        overflow: hidden;
+        background: linear-gradient(180deg, color-mix(in oklab, var(--credit-ink) 93%, white), var(--credit-ink));
+    }
+
+    .credit-glow {
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        background: radial-gradient(
+            110px circle at var(--mx, 50%) var(--my, 50%),
+            color-mix(in oklab, var(--accent) 24%, transparent),
+            transparent 70%
+        );
+        opacity: 0;
+        transition: opacity 300ms ease;
+    }
+
+    .credit:hover .credit-glow {
+        opacity: 1;
+    }
+
+    .credit-logo {
+        flex: none;
+        width: 28px;
+        height: 28px;
+        border-radius: 999px;
+        box-shadow: 0 0 0 3px color-mix(in oklab, var(--accent) 16%, transparent);
+        transition:
+            transform 550ms cubic-bezier(0.34, 1.56, 0.64, 1),
+            box-shadow 300ms ease;
+    }
+
+    .credit:hover .credit-logo {
+        transform: translate3d(1px, -1px, 0) rotate(-10deg);
+        box-shadow: 0 0 0 3px color-mix(in oklab, var(--accent) 32%, transparent);
+    }
+
+    .credit-text {
+        min-width: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        font-size: 13px;
+        line-height: 1.3;
+        color: rgb(255 255 255 / 0.74);
+    }
+
+    .credit-brand {
+        font-weight: 600;
+        letter-spacing: -0.01em;
+        background: linear-gradient(
+            90deg,
+            var(--credit-gold-hi) 0%,
+            var(--credit-gold) 25%,
+            var(--credit-gold-hi) 50%,
+            var(--credit-gold) 75%,
+            var(--credit-gold-hi) 100%
+        );
+        background-size: 200% 100%;
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        animation: vx-credit-shine 2800ms linear infinite paused;
+    }
+
+    .credit:hover .credit-brand,
+    .credit:focus-visible .credit-brand {
+        animation-play-state: running;
+    }
+
+    .credit-pitch {
+        color: rgb(255 255 255 / 0.58);
+    }
+
+    .credit-dot {
+        margin-inline: 0.3em;
+        color: var(--credit-gold);
+    }
+
+    .credit-sep {
+        flex: none;
+        width: 1px;
+        height: 14px;
+        background: rgb(255 255 255 / 0.14);
+    }
+
+    .credit-cta {
+        position: relative;
+        overflow: hidden;
+        flex: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        height: 28px;
+        padding-inline: 0.75rem 3px;
+        border-radius: 999px;
+        background: linear-gradient(180deg, color-mix(in oklab, var(--accent) 82%, white), var(--accent));
+        box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.35);
+        color: var(--accent-fg);
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        white-space: nowrap;
+        transition: box-shadow 300ms ease;
+    }
+
+    .credit:hover .credit-cta {
+        box-shadow:
+            inset 0 1px 0 rgb(255 255 255 / 0.45),
+            0 0 0 3px color-mix(in oklab, var(--credit-gold-hi) 18%, transparent);
+    }
+
+    .credit-arrow {
+        display: grid;
+        place-items: center;
+        width: 22px;
+        height: 22px;
+        overflow: hidden;
+        border-radius: 999px;
+        background: var(--credit-ink);
+        color: var(--credit-gold-hi);
+    }
+
+    .credit:hover .credit-arrow svg {
+        animation: vx-credit-arrow 650ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* The pitch shows only where the row has room for it. */
+    @media (width < 40rem), (64rem <= width < 80rem) {
+        .credit-pitch,
+        .credit-sep {
+            display: none;
+        }
+    }
+
+    /* Very narrow phones: the CTA shrinks to its arrow; the label stays for screen readers. */
+    @media (width < 22.5rem) {
+        .credit-cta {
+            gap: 0;
+            padding-inline: 3px;
+        }
+        .credit-cta-label {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            overflow: hidden;
+            clip-path: inset(50%);
+            white-space: nowrap;
+        }
+    }
+
+    @keyframes vx-credit-spin {
+        to {
+            --credit-angle: 360deg;
+        }
+    }
+
+    @keyframes vx-credit-orbit {
+        0% {
+            --credit-angle: 0deg;
+            opacity: 0;
+        }
+        20%,
+        75% {
+            opacity: 1;
+        }
+        100% {
+            --credit-angle: 360deg;
+            opacity: 0;
+        }
+    }
+
+    @keyframes vx-credit-shine {
+        to {
+            background-position: 100% 0;
+        }
+    }
+
+    @keyframes vx-credit-arrow {
+        0% {
+            transform: translate3d(0, 0, 0);
+        }
+        45% {
+            transform: translate3d(150%, -150%, 0);
+        }
+        46% {
+            transform: translate3d(-150%, 150%, 0);
+        }
+        100% {
+            transform: translate3d(0, 0, 0);
+        }
+    }
 }
 
 @layer utilities {
@@ -407,6 +696,24 @@
         .sheen::after {
             animation: none;
             opacity: 0;
+        }
+        .credit-frame,
+        .credit-logo,
+        .credit-glow,
+        .credit-ring {
+            transition: none;
+        }
+        .credit:hover .credit-frame,
+        .credit:active .credit-frame,
+        .credit:hover .credit-logo {
+            transform: none;
+        }
+        .credit-orbit,
+        .credit[data-lit] .credit-orbit,
+        .credit-ring,
+        .credit-brand,
+        .credit:hover .credit-arrow svg {
+            animation: none;
         }
     }
     .no-scrollbar::-webkit-scrollbar {

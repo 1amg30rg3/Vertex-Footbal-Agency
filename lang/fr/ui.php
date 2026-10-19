@@ -34,6 +34,7 @@ return [
         'showing' => 'Affichage de :from–:to sur :total',
         'language' => 'Langue',
         'skip_to_content' => 'Aller au contenu',
+        'new_tab' => '(s’ouvre dans un nouvel onglet)',
     ],
 
     'theme' => [
@@ -200,6 +201,11 @@ return [
         'tagline' => 'Plus qu’une représentation.',
         'contact' => 'Contact',
         'rights' => 'Tous droits réservés.',
+        'credit' => [
+            'label' => 'Réalisé par :name',
+            'pitch' => 'Envie d’un site comme celui-ci ?',
+            'cta' => 'Parlons-en',
+        ],
     ],
 
     'errors' => [

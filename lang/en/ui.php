@@ -34,6 +34,7 @@ return [
         'showing' => 'Showing :from–:to of :total',
         'language' => 'Language',
         'skip_to_content' => 'Skip to content',
+        'new_tab' => '(opens in a new tab)',
     ],
 
     'theme' => [
@@ -200,6 +201,11 @@ return [
         'tagline' => 'More Than Representation.',
         'contact' => 'Contact',
         'rights' => 'All rights reserved.',
+        'credit' => [
+            'label' => 'Built by :name',
+            'pitch' => 'Need a site like this?',
+            'cta' => 'Let’s talk',
+        ],
     ],
 
     'errors' => [

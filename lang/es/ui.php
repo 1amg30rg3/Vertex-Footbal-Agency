@@ -34,6 +34,7 @@ return [
         'showing' => 'Mostrando :from–:to de :total',
         'language' => 'Idioma',
         'skip_to_content' => 'Ir al contenido',
+        'new_tab' => '(se abre en una pestaña nueva)',
     ],
 
     'theme' => [
@@ -200,6 +201,11 @@ return [
         'tagline' => 'Más que representación.',
         'contact' => 'Contacto',
         'rights' => 'Todos los derechos reservados.',
+        'credit' => [
+            'label' => 'Creado por :name',
+            'pitch' => '¿Quieres una web así?',
+            'cta' => 'Hablemos',
+        ],
     ],
 
     'errors' => [

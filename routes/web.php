@@ -21,6 +21,9 @@ use App\Http\Controllers\Public\PlayerController;
 use App\Http\Controllers\Public\SitemapController;
 use App\Http\Controllers\Public\TeamController;
 use App\Http\Controllers\Public\TrainerController;
+use App\Models\Setting;
+use App\Support\Locales;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
 Route::prefix('admin')->name('admin.')->group(function () {
@@ -123,6 +126,33 @@ Route::get('robots.txt', function () {
 
     return response(implode(PHP_EOL, $lines).PHP_EOL, 200, ['Content-Type' => 'text/plain']);
 })->name('robots');
+
+Route::get('humans.txt', function (Request $request) {
+    $hire = config('agency.url').'?'.http_build_query([
+        'utm_source' => $request->getHost(),
+        'utm_medium' => 'humans-txt',
+        'utm_campaign' => 'site-credit',
+    ]);
+
+    $lines = [
+        '/* TEAM */',
+        '    Design & development: '.config('agency.founder'),
+        '    Studio: '.config('agency.name'),
+        '    Site: '.config('agency.url'),
+        '',
+        '/* SITE */',
+        '    Client: '.Setting::publicPayload()['name'],
+        '    Languages: '.collect(Locales::all())->pluck('name')->join(', '),
+        '    Standards: HTML5, CSS3, JSON-LD, WAI-ARIA',
+        '    Components: Laravel, Inertia.js, Vue 3, Tailwind CSS, Vite, Tiptap, Chart.js',
+        '',
+        '/* HIRE */',
+        '    Need a custom website or web application, even a complex one?',
+        '    '.$hire,
+    ];
+
+    return response(implode(PHP_EOL, $lines).PHP_EOL, 200, ['Content-Type' => 'text/plain; charset=UTF-8']);
+})->name('humans');
 
 Route::get('/', [LocaleController::class, 'redirectToLocalizedHome'])->name('home');
 Route::get('lang/{locale}', [LocaleController::class, 'remember'])->name('locale.remember');

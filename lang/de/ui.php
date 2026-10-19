@@ -34,6 +34,7 @@ return [
         'showing' => ':from–:to von :total',
         'language' => 'Sprache',
         'skip_to_content' => 'Zum Inhalt springen',
+        'new_tab' => '(öffnet in einem neuen Tab)',
     ],
 
     'theme' => [
@@ -200,6 +201,11 @@ return [
         'tagline' => 'Mehr als Beratung.',
         'contact' => 'Kontakt',
         'rights' => 'Alle Rechte vorbehalten.',
+        'credit' => [
+            'label' => 'Erstellt von :name',
+            'pitch' => 'Lust auf so eine Website?',
+            'cta' => 'Anfragen',
+        ],
     ],
 
     'errors' => [

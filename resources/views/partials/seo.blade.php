@@ -20,6 +20,21 @@
             : null,
         'sameAs' => collect($site['socials'] ?? [])->pluck('url')->filter()->values()->all() ?: null,
     ]);
+
+    $website = [
+        '@context' => 'https://schema.org',
+        '@type' => 'WebSite',
+        'name' => $site['name'] ?? config('app.name'),
+        'url' => url('/'),
+        'inLanguage' => $locale,
+        'creator' => [
+            '@type' => 'Organization',
+            'name' => config('agency.name'),
+            'url' => config('agency.url'),
+            'logo' => config('agency.logo'),
+            'founder' => ['@type' => 'Person', 'name' => config('agency.founder')],
+        ],
+    ];
 @endphp
 
 <title inertia>{{ $seo->resolvedTitle() }}</title>
@@ -75,6 +90,7 @@
 @endif
 
 <script type="application/ld+json">{!! json_encode($organisation, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}</script>
+<script type="application/ld+json">{!! json_encode($website, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}</script>
 
 @foreach ($seo->schemas as $schema)
     <script type="application/ld+json">{!! json_encode($schema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}</script>

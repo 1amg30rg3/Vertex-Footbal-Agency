@@ -52,6 +52,13 @@ class HandleInertiaRequests extends Middleware
 
             'site' => fn () => Setting::publicPayload(),
 
+            'agency' => [
+                'name' => config('agency.name'),
+                'url' => config('agency.url'),
+                'badge' => config('agency.badge'),
+                'source' => $request->getHost(),
+            ],
+
             'ziggy' => fn () => [
                 'location' => $request->url(),
             ],

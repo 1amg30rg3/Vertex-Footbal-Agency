@@ -34,6 +34,7 @@ return [
         'showing' => 'Da :from a :to di :total',
         'language' => 'Lingua',
         'skip_to_content' => 'Vai al contenuto',
+        'new_tab' => '(si apre in una nuova scheda)',
     ],
 
     'theme' => [
@@ -200,6 +201,11 @@ return [
         'tagline' => 'Più di una rappresentanza.',
         'contact' => 'Contatti',
         'rights' => 'Tutti i diritti riservati.',
+        'credit' => [
+            'label' => 'Creato da :name',
+            'pitch' => 'Vuoi un sito così?',
+            'cta' => 'Parliamone',
+        ],
     ],
 
     'errors' => [

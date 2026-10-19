@@ -9,6 +9,7 @@
     @include('partials.seo')
 
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="author" href="/humans.txt">
 
     @fonts
     @routes

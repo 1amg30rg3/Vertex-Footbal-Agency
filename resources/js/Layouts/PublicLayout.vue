@@ -3,10 +3,12 @@ import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { Link, router, usePage } from '@inertiajs/vue3';
 import { useI18n } from '@/Composables/useI18n';
 import { useRoute } from '@/Support/ziggy';
+import { printSignature } from '@/Support/signature';
 import Icon from '@/Components/Ui/Icon.vue';
 import LocaleSwitcher from '@/Components/Ui/LocaleSwitcher.vue';
 import Alert from '@/Components/Ui/Alert.vue';
 import Logo from '@/Components/Site/Logo.vue';
+import SiteCredit from '@/Components/Site/SiteCredit.vue';
 
 const page = usePage();
 const { t } = useI18n();
@@ -137,6 +139,8 @@ onMounted(() => {
         observer = new ResizeObserver(measure);
         observer.observe(navRef.value);
     }
+
+    printSignature(page.props.agency);
 });
 
 onBeforeUnmount(() => {
@@ -423,11 +427,16 @@ const year = new Date().getFullYear();
                     </div>
                 </div>
 
-                <div class="mt-12 flex flex-col items-center justify-between gap-3 border-t border-border pt-6 sm:flex-row">
-                    <p class="text-xs text-fg-subtle">
+                <div class="mt-12 grid items-center gap-x-6 gap-y-5 border-t border-border pt-6 sm:grid-cols-2 lg:grid-cols-[1fr_auto_auto]">
+                    <p class="order-1 text-center text-xs text-fg-subtle sm:text-left">
                         © {{ year }} {{ site.copyright || site.name }}. {{ t('footer.rights') }}
                     </p>
-                    <LocaleSwitcher compact align="left" />
+                    <div class="order-2 flex justify-center sm:justify-end lg:order-3">
+                        <LocaleSwitcher compact align="left" />
+                    </div>
+                    <div class="order-3 flex min-w-0 justify-center sm:col-span-2 lg:order-2 lg:col-span-1 lg:justify-end">
+                        <SiteCredit />
+                    </div>
                 </div>
             </div>
         </footer>

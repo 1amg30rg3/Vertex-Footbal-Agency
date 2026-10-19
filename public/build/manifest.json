@@ -134,12 +134,12 @@
       "_Badge-BIH4_0GY.js"
     ]
   },
-  "_PageHero-C5wO8Uez.js": {
-    "file": "assets/PageHero-C5wO8Uez.js",
+  "_PageHero-DGLlwULx.js": {
+    "file": "assets/PageHero-DGLlwULx.js",
     "name": "PageHero",
     "imports": [
       "_ziggy-Bx6iep_z.js",
-      "_SectionHeading-BlDwiGYw.js"
+      "_SectionHeading-DBzmrqiE.js"
     ]
   },
   "_PitchPositionMarker-7R_Hy-Hd.js": {
@@ -195,8 +195,8 @@
       "_Logo-QpZ4tqPX.js"
     ]
   },
-  "_SectionHeading-BlDwiGYw.js": {
-    "file": "assets/SectionHeading-BlDwiGYw.js",
+  "_SectionHeading-DBzmrqiE.js": {
+    "file": "assets/SectionHeading-DBzmrqiE.js",
     "name": "SectionHeading",
     "imports": [
       "_ziggy-Bx6iep_z.js",
@@ -372,7 +372,7 @@
     "name": "ziggy"
   },
   "resources/css/app.css": {
-    "file": "assets/app-Bx0VF9j6.css",
+    "file": "assets/app-ynniiVyo.css",
     "name": "app",
     "names": [
       "app.css"
@@ -643,7 +643,7 @@
     ]
   },
   "resources/js/Pages/Public/About.vue": {
-    "file": "assets/About-B0eLVAjF.js",
+    "file": "assets/About-BUuIo-0u.js",
     "name": "About",
     "src": "resources/js/Pages/Public/About.vue",
     "isDynamicEntry": true,
@@ -652,12 +652,12 @@
       "_useI18n-DNkJBiZs.js",
       "_Logo-QpZ4tqPX.js",
       "_Button-CgBP-lfZ.js",
-      "_SectionHeading-BlDwiGYw.js",
-      "_PageHero-C5wO8Uez.js"
+      "_SectionHeading-DBzmrqiE.js",
+      "_PageHero-DGLlwULx.js"
     ]
   },
   "resources/js/Pages/Public/Contacts.vue": {
-    "file": "assets/Contacts-DYoKfFW_.js",
+    "file": "assets/Contacts-6UTz49gD.js",
     "name": "Contacts",
     "src": "resources/js/Pages/Public/Contacts.vue",
     "isDynamicEntry": true,
@@ -670,12 +670,12 @@
       "_SelectInput-CguguHz3.js",
       "_TextInput-C963U1py.js",
       "_TextArea-kQFjZIRk.js",
-      "_SectionHeading-BlDwiGYw.js",
-      "_PageHero-C5wO8Uez.js"
+      "_SectionHeading-DBzmrqiE.js",
+      "_PageHero-DGLlwULx.js"
     ]
   },
   "resources/js/Pages/Public/Home.vue": {
-    "file": "assets/Home-DrdxRzfx.js",
+    "file": "assets/Home-CBou07aW.js",
     "name": "Home",
     "src": "resources/js/Pages/Public/Home.vue",
     "isDynamicEntry": true,
@@ -685,13 +685,13 @@
       "_Logo-QpZ4tqPX.js",
       "_Button-CgBP-lfZ.js",
       "_CountUp-DQsDMUCk.js",
-      "_SectionHeading-BlDwiGYw.js",
+      "_SectionHeading-DBzmrqiE.js",
       "_NewsCard-CNRpZ5Wj.js",
       "_PlayerCard-Bc2h7kwI.js"
     ]
   },
   "resources/js/Pages/Public/News/Index.vue": {
-    "file": "assets/Index-DuPdc5y7.js",
+    "file": "assets/Index-g7rLNhDb.js",
     "name": "Index",
     "src": "resources/js/Pages/Public/News/Index.vue",
     "isDynamicEntry": true,
@@ -700,13 +700,13 @@
       "_useI18n-DNkJBiZs.js",
       "_EmptyState-CbpkWpJN.js",
       "_SearchInput-B4uaJmui.js",
-      "_SectionHeading-BlDwiGYw.js",
-      "_PageHero-C5wO8Uez.js",
+      "_SectionHeading-DBzmrqiE.js",
+      "_PageHero-DGLlwULx.js",
       "_NewsCard-CNRpZ5Wj.js"
     ]
   },
   "resources/js/Pages/Public/News/Show.vue": {
-    "file": "assets/Show-qi-5f-ab.js",
+    "file": "assets/Show-BFG_c9v9.js",
     "name": "Show",
     "src": "resources/js/Pages/Public/News/Show.vue",
     "isDynamicEntry": true,
@@ -716,13 +716,13 @@
       "_Logo-QpZ4tqPX.js",
       "_Button-CgBP-lfZ.js",
       "_Badge-BIH4_0GY.js",
-      "_SectionHeading-BlDwiGYw.js",
+      "_SectionHeading-DBzmrqiE.js",
       "_NewsCard-CNRpZ5Wj.js",
       "_Prose-CCzxNILf.js"
     ]
   },
   "resources/js/Pages/Public/Players/Index.vue": {
-    "file": "assets/Index-BfBfq6yR.js",
+    "file": "assets/Index-BixYRPqX.js",
     "name": "Index",
     "src": "resources/js/Pages/Public/Players/Index.vue",
     "isDynamicEntry": true,
@@ -733,13 +733,13 @@
       "_SearchInput-B4uaJmui.js",
       "_SelectInput-CguguHz3.js",
       "_CheckboxInput-mLad69b1.js",
-      "_SectionHeading-BlDwiGYw.js",
-      "_PageHero-C5wO8Uez.js",
+      "_SectionHeading-DBzmrqiE.js",
+      "_PageHero-DGLlwULx.js",
       "_PlayerCard-Bc2h7kwI.js"
     ]
   },
   "resources/js/Pages/Public/Players/Show.vue": {
-    "file": "assets/Show-BMvKYT1c.js",
+    "file": "assets/Show-1rk-Mk5k.js",
     "name": "Show",
     "src": "resources/js/Pages/Public/Players/Show.vue",
     "isDynamicEntry": true,
@@ -752,14 +752,14 @@
       "_StatTile-B8Hle6D2.js",
       "_Badge-BIH4_0GY.js",
       "_PitchPositionMarker-7R_Hy-Hd.js",
-      "_SectionHeading-BlDwiGYw.js",
+      "_SectionHeading-DBzmrqiE.js",
       "_PlayerCard-Bc2h7kwI.js",
       "_Prose-CCzxNILf.js",
       "_CareerTimeline-DxVy_1wt.js"
     ]
   },
   "resources/js/Pages/Public/Team.vue": {
-    "file": "assets/Team-CWwtuiSv.js",
+    "file": "assets/Team-CMiJSKSk.js",
     "name": "Team",
     "src": "resources/js/Pages/Public/Team.vue",
     "isDynamicEntry": true,
@@ -768,13 +768,13 @@
       "_useI18n-DNkJBiZs.js",
       "_Logo-QpZ4tqPX.js",
       "_EmptyState-CbpkWpJN.js",
-      "_SectionHeading-BlDwiGYw.js",
-      "_PageHero-C5wO8Uez.js",
+      "_SectionHeading-DBzmrqiE.js",
+      "_PageHero-DGLlwULx.js",
       "_Prose-CCzxNILf.js"
     ]
   },
   "resources/js/Pages/Public/Trainers/Index.vue": {
-    "file": "assets/Index-tfILj1YO.js",
+    "file": "assets/Index-D0OiBAv3.js",
     "name": "Index",
     "src": "resources/js/Pages/Public/Trainers/Index.vue",
     "isDynamicEntry": true,
@@ -783,13 +783,13 @@
       "_useI18n-DNkJBiZs.js",
       "_EmptyState-CbpkWpJN.js",
       "_SearchInput-B4uaJmui.js",
-      "_SectionHeading-BlDwiGYw.js",
-      "_PageHero-C5wO8Uez.js",
+      "_SectionHeading-DBzmrqiE.js",
+      "_PageHero-DGLlwULx.js",
       "_TrainerCard-CQMOtlUP.js"
     ]
   },
   "resources/js/Pages/Public/Trainers/Show.vue": {
-    "file": "assets/Show-CpppVVUF.js",
+    "file": "assets/Show-DGSJ2oWN.js",
     "name": "Show",
     "src": "resources/js/Pages/Public/Trainers/Show.vue",
     "isDynamicEntry": true,
@@ -799,14 +799,14 @@
       "_Logo-QpZ4tqPX.js",
       "_Button-CgBP-lfZ.js",
       "_Badge-BIH4_0GY.js",
-      "_SectionHeading-BlDwiGYw.js",
+      "_SectionHeading-DBzmrqiE.js",
       "_Prose-CCzxNILf.js",
       "_CareerTimeline-DxVy_1wt.js",
       "_TrainerCard-CQMOtlUP.js"
     ]
   },
   "resources/js/app.js": {
-    "file": "assets/app-QdbhXv9O.js",
+    "file": "assets/app-B90_LqiT.js",
     "name": "app",
     "src": "resources/js/app.js",
     "isEntry": true,
@@ -842,7 +842,7 @@
       "resources/js/Pages/Public/Trainers/Show.vue"
     ],
     "css": [
-      "assets/app-Bx0VF9j6.css"
+      "assets/app-ynniiVyo.css"
     ]
   }
 }

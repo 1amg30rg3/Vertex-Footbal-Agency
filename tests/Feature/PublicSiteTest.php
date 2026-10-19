@@ -138,4 +138,19 @@ class PublicSiteTest extends TestCase
             ->assertRedirect('/de')
             ->assertCookie('site_locale', 'de');
     }
+
+    public function test_the_site_credits_the_studio_that_built_it(): void
+    {
+        $this->get('/ka')
+            ->assertSee('"creator":{"@type":"Organization","name":"'.config('agency.name').'"', false)
+            ->assertSee('<link rel="author" href="/humans.txt">', false)
+            ->assertInertia(fn (AssertableInertia $page) => $page
+                ->where('agency.name', config('agency.name'))
+                ->where('agency.source', 'localhost'));
+
+        $this->get('/humans.txt')
+            ->assertOk()
+            ->assertSee(config('agency.name'))
+            ->assertSee('utm_source=localhost&utm_medium=humans-txt&utm_campaign=site-credit', false);
+    }
 }

@@ -45,7 +45,7 @@ return [
 
     'home' => [
         'info_eyebrow' => 'Wer wir sind',
-        'info_heading' => 'Mehr als Beratung.',
+        'info_heading' => 'Der Weg zum höchsten Punkt',
         'info_body' => [
             'VERTEX Football Agency — ein Team, das talentierten Spielern hilft, ihr volles Potenzial zu entfalten und den höchsten Gipfel ihrer Karriere zu erklimmen.',
             'Von den Jahren in der Akademie bis zur Profibühne stehen wir jedem Spieler zur Seite und fördern seine technische, körperliche, mentale und persönliche Entwicklung. Wir glauben, dass Erfolg lange vor dem ersten Profivertrag entsteht — deshalb investieren wir in jeden Schritt des Weges.',

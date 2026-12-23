@@ -144,7 +144,7 @@ return [
 
     'team' => [
         'title' => 'Agency team',
-        'lead' => 'More than representation. A team for your development.',
+        'lead' => 'The journey to the highest point. A team for your development.',
         'empty' => 'No team members have been published yet.',
     ],
 
@@ -198,7 +198,7 @@ return [
     ],
 
     'footer' => [
-        'tagline' => 'More Than Representation.',
+        'tagline' => 'The journey to the highest point.',
         'contact' => 'Contact',
         'rights' => 'All rights reserved.',
         'credit' => [

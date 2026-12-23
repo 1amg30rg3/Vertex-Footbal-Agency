@@ -725,6 +725,12 @@
     }
 }
 
+:lang(ka) .uppercase,
+:lang(ka) .capitalize,
+:lang(ka) .credit-cta {
+    text-transform: none;
+}
+
 :lang(ka) h1,
 :lang(ka) h2,
 :lang(ka) h3,

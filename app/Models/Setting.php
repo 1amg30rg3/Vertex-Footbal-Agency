@@ -77,9 +77,9 @@ class Setting extends Model
                 'en' => 'VERTEX Football Agency',
             ]), 'group' => 'general'],
             'site_tagline' => ['value' => Locales::normalizeMap([
-                'ka' => 'მეტი, ვიდრე წარმომადგენლობა.',
-                'en' => 'More Than Representation.',
-                'de' => 'Mehr als Beratung.',
+                'ka' => 'გზა უმაღლეს წერტილამდე.',
+                'en' => 'The journey to the highest point.',
+                'de' => 'Der Weg zum höchsten Punkt.',
             ]), 'group' => 'general'],
             'contact_email' => ['value' => 'info@vertexfootball.example', 'group' => 'contact'],
             'contact_phone' => ['value' => '+995 555 00 00 00', 'group' => 'contact'],

@@ -144,7 +144,7 @@ return [
 
     'team' => [
         'title' => 'Agentur-Team',
-        'lead' => 'Mehr als Vertretung. Ein Team für deine Entwicklung.',
+        'lead' => 'Der Weg zum höchsten Punkt. Ein Team für deine Entwicklung.',
         'empty' => 'Es wurden noch keine Teammitglieder veröffentlicht.',
     ],
 
@@ -198,7 +198,7 @@ return [
     ],
 
     'footer' => [
-        'tagline' => 'Mehr als Beratung.',
+        'tagline' => 'Der Weg zum höchsten Punkt.',
         'contact' => 'Kontakt',
         'rights' => 'Alle Rechte vorbehalten.',
         'credit' => [

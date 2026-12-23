@@ -144,7 +144,7 @@ return [
 
     'team' => [
         'title' => "Équipe de l'agence",
-        'lead' => 'Plus que de la représentation. Une équipe pour ton développement.',
+        'lead' => 'Le chemin vers le point le plus haut. Une équipe pour ton développement.',
         'empty' => "Aucun membre de l'équipe n'a encore été publié.",
     ],
 
@@ -198,7 +198,7 @@ return [
     ],
 
     'footer' => [
-        'tagline' => 'Plus qu’une représentation.',
+        'tagline' => 'Le chemin vers le point le plus haut.',
         'contact' => 'Contact',
         'rights' => 'Tous droits réservés.',
         'credit' => [

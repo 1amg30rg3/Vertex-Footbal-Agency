@@ -372,7 +372,7 @@
     "name": "ziggy"
   },
   "resources/css/app.css": {
-    "file": "assets/app-ynniiVyo.css",
+    "file": "assets/app-B5oRpRgN.css",
     "name": "app",
     "names": [
       "app.css"
@@ -806,7 +806,7 @@
     ]
   },
   "resources/js/app.js": {
-    "file": "assets/app-B90_LqiT.js",
+    "file": "assets/app-Dm4R8anj.js",
     "name": "app",
     "src": "resources/js/app.js",
     "isEntry": true,
@@ -842,7 +842,7 @@
       "resources/js/Pages/Public/Trainers/Show.vue"
     ],
     "css": [
-      "assets/app-ynniiVyo.css"
+      "assets/app-B5oRpRgN.css"
     ]
   }
 }
